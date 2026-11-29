@@ -1,0 +1,29 @@
+CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES
+
+Contrato de prestación de servicios que celebran por una parte DISTRIBUIDORA NORTEÑA DE ALIMENTOS, S.A. DE C.V., en lo sucesivo "LA CLIENTE", y por la otra DESARROLLOS DIGITALES CUMBRES, S.C., en lo sucesivo "EL PRESTADOR", conforme a las siguientes cláusulas.
+
+CLÁUSULAS
+
+PRIMERA. OBJETO. EL PRESTADOR se obliga a prestar a LA CLIENTE los servicios de desarrollo, implementación y soporte de un sistema de control de inventarios, conforme al anexo técnico que firmado por ambas partes forma parte de este contrato.
+
+SEGUNDA. HONORARIOS. LA CLIENTE pagará a EL PRESTADOR la cantidad de $240,000.00 más IVA, en cuatro exhibiciones de $60,000.00 contra la entrega y aceptación de cada etapa del proyecto.
+
+TERCERA. FORMA DE PAGO. Cada pago deberá realizarse dentro de los 3 (tres) días hábiles siguientes a la recepción de la factura correspondiente.
+
+CUARTA. PLAZO DE ENTREGA. EL PRESTADOR deberá entregar el sistema funcionando en un plazo de 4 (cuatro) meses contados a partir de la firma del presente contrato.
+
+QUINTA. PENALIZACIÓN POR RETRASO. Por cada día de retraso en la entrega de cualquier etapa, EL PRESTADOR pagará a LA CLIENTE una penalización equivalente al 2% del monto total del contrato, la cual podrá descontarse de los pagos pendientes.
+
+SEXTA. RESPONSABILIDAD. EL PRESTADOR responderá de manera ilimitada por cualquier daño, pérdida o perjuicio que sufra LA CLIENTE derivado de fallas en el sistema, incluyendo el lucro cesante.
+
+SÉPTIMA. CONFIDENCIALIDAD. EL PRESTADOR mantendrá en secreto toda la información de LA CLIENTE a la que tenga acceso con motivo de los servicios, obligación que subsistirá de forma indefinida aun después de terminado el contrato.
+
+OCTAVA. PROPIEDAD INTELECTUAL. Los derechos patrimoniales sobre el código fuente desarrollado para LA CLIENTE serán propiedad de LA CLIENTE una vez cubierto el pago total de los honorarios.
+
+NOVENA. TERMINACIÓN ANTICIPADA. Cualquiera de las partes podrá dar por terminado el presente contrato mediante aviso por escrito con 30 días de anticipación, pagándose únicamente los trabajos realizados y aceptados hasta esa fecha.
+
+DÉCIMA. RELACIÓN ENTRE LAS PARTES. EL PRESTADOR actúa como profesional independiente; no existe relación laboral entre LA CLIENTE y el personal de EL PRESTADOR.
+
+DÉCIMA PRIMERA. JURISDICCIÓN. Para todo lo relativo a este contrato, las partes se someten a los tribunales de la Ciudad de México, renunciando a cualquier otro fuero.
+
+Firman de conformidad en Chihuahua, Chihuahua, a los 15 días de octubre de 2026.
