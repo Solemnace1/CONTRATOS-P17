@@ -85,8 +85,8 @@ async def _procesar(db: AsyncSession, c: Contrato) -> None:
     md = reglas_texto.metadatos(texto)
     if c.tipo == TipoContrato.otro and md.tipo != "otro":
         c.tipo = TipoContrato(md.tipo)
-    if not c.contraparte and len(md.partes) == 2:
-        c.contraparte = next((p for p in md.partes if p.lower() not in c.cliente.lower()), md.partes[1]).title()
+    if not c.contraparte:
+        c.contraparte = reglas_texto.contraparte(md.partes, c.cliente)
     c.fecha_firma = c.fecha_firma or md.fecha_firma
     if not c.fecha_vencimiento and c.fecha_firma and md.meses_vigencia:
         c.fecha_vencimiento = sumar_meses(c.fecha_firma, md.meses_vigencia)

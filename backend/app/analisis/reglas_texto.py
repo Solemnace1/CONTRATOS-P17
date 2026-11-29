@@ -46,6 +46,34 @@ def normalizar(s: str) -> str:
     return re.sub(r"\s+", " ", sin_acentos(s).lower()).strip()
 
 
+_VARIANTES = {"a": "[aáàä]", "e": "[eéèë]", "i": "[iíìï]", "o": "[oóòö]", "u": "[uúùü]", "n": "[nñ]"}
+
+
+def original(texto: str, normal: str) -> str:
+    """Recupera del texto original (con acentos y ñ) un fragmento encontrado en el texto normalizado."""
+    patron = "".join(r"\s+" if c == " " else _VARIANTES.get(c, re.escape(c)) for c in normal)
+    m = re.search(patron, texto, re.I)
+    return re.sub(r"\s+", " ", m.group(0)) if m else normal
+
+
+def contraparte(partes: list[str], cliente: str) -> str | None:
+    """De las dos partes del contrato, la que no es el cliente; None si no se puede saber."""
+    if len(partes) != 2:
+        return None
+    c = normalizar(cliente)
+
+    def es_cliente(p: str) -> bool:
+        q = re.sub(r",? s\.? ?a\.?( de c\.? ?v\.?)?$", "", normalizar(p))
+        return q in c or c in q or q.split(" ")[:2] == c.split(" ")[:2]
+
+    i = next((k for k, p in enumerate(partes) if es_cliente(p)), None)
+    if i is None:
+        return None
+    nombre = re.sub(r"(^|\s)\S", lambda m: m.group(0).upper(), partes[1 - i].lower())
+    nombre = re.sub(r"\b(De|Del|La|Las|Los|Y)\b", lambda m: m.group(0).lower(), nombre)
+    return re.sub(r"\bS\.a\.", "S.A.", re.sub(r"\bC\.v\.", "C.V.", nombre, flags=re.I), flags=re.I)
+
+
 @dataclass
 class ClausulaCruda:
     numero: int
@@ -290,7 +318,7 @@ def metadatos(texto: str) -> Metadatos:
             md.tipo = tipo
             break
     partes = re.findall(r"(?:por una parte|y por la otra|por otra parte)[, ]+(?:la empresa |el senor |la senora |el c\. |la c\. )?([a-z0-9 .,&]{3,80}?)(?:,| a quien| en lo sucesivo| representad)", n)
-    md.partes = [p.strip(" ,.").upper() for p in partes][:2]
+    md.partes = [original(texto, p.strip(" ,.")).upper() for p in partes][:2]
     # La fecha de firma suele ser la última fecha del documento ("a los 20 días de noviembre de 2026").
     fechas = list(re.finditer(r"(\d{1,2}) (?:dias )?(?:del mes )?de (" + "|".join(_MESES) + r") (?:del ano |de )?(\d{4})", sin_acentos(texto.lower())))
     f = fechas[-1] if fechas else None

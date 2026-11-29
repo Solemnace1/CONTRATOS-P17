@@ -1,0 +1,47 @@
+# Entorno local completo: PostgreSQL 16 con pgvector + API + frontend.
+#   docker compose up -d --build
+#   docker compose exec api python -m app.cli seed
+#   abre http://localhost:5173
+# Para usar la IA: ANTHROPIC_API_KEY=sk-... IA_PROVEEDOR=claude docker compose up -d
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: p17
+      POSTGRES_PASSWORD: p17
+      POSTGRES_DB: contratos
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U p17"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://p17:p17@db:5432/contratos
+      COOKIE_SEGURO: "false"
+      FRONTEND_URL: http://localhost:5173
+      CORS_ORIGENES: http://localhost:5173
+      ALMACENAMIENTO_DIR: /app/data/contratos
+      IA_PROVEEDOR: ${IA_PROVEEDOR:-reglas}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes: [contratos:/app/data/contratos]
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    image: node:22-alpine
+    working_dir: /web
+    volumes: [./frontend:/web, webmodules:/web/node_modules]
+    environment:
+      VITE_PROXY: http://api:8000
+    command: sh -c "npm ci && npx vite --host 0.0.0.0 --port 5173"
+    ports: ["5173:5173"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  contratos:
+  webmodules:

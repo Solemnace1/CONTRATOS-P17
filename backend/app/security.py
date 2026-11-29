@@ -102,7 +102,7 @@ def nuevo_totp() -> str:
 
 
 def uri_totp(secreto: str, correo: str) -> str:
-    return pyotp.TOTP(secreto).provisioning_uri(name=correo, issuer_name="Expedientes P17")
+    return pyotp.TOTP(secreto).provisioning_uri(name=correo, issuer_name="Contratos P17")
 
 
 def verificar_totp(secreto: str, codigo: str) -> bool:

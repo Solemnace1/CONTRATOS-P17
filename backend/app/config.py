@@ -49,7 +49,7 @@ class Settings(BaseSettings):
 
     # Correo: consola | smtp | resend
     correo_backend: str = "consola"
-    correo_remitente: str = "Expedientes P17 <alertas@ejemplo.mx>"
+    correo_remitente: str = "Contratos P17 <avisos@ejemplo.mx>"
     resend_api_key: str = ""
     smtp_host: str = ""
     smtp_puerto: int = 587

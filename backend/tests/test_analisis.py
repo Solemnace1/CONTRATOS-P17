@@ -126,3 +126,14 @@ def test_reglas_del_despacho():
 ])
 def test_validar_verificacion(v, ok):
     assert (rd.validar_verificacion(v) is None) is ok
+
+
+def test_partes_conservan_acentos_y_contraparte():
+    from app.analisis.reglas_texto import contraparte, metadatos
+
+    texto = ("CONTRATO que celebran por una parte DISTRIBUIDORA NORTEÑA DE ALIMENTOS, S.A. DE C.V., a quien se denominará "
+             "LA CLIENTE, y por la otra DESARROLLOS DIGITALES CUMBRES, S.C., en lo sucesivo EL PRESTADOR.")
+    md = metadatos(texto)
+    assert md.partes[0] == "DISTRIBUIDORA NORTEÑA DE ALIMENTOS"
+    assert contraparte(md.partes, "Distribuidora Norteña de Alimentos") == "Desarrollos Digitales Cumbres"
+    assert contraparte(md.partes, "Otro cliente") is None

@@ -1,0 +1,8 @@
+# Servicio "api" con un volumen montado en /app/data/contratos y PostgreSQL con pgvector.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/api/v1/salud"
+restartPolicyType = "ON_FAILURE"
